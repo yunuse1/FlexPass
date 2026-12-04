@@ -1,0 +1,42 @@
+# Secrets - NEVER commit
+.env
+.env.*
+*.env
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+service_role*
+*secret*
+
+# System / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+*.log
+
+# Demo account passwords
+docs/build/demo-accounts.local.md
+*.local.md
+
+# PDF build cache (JPEG copies of screenshots)
+docs/build/.cache/
+
+# E2E run outputs (may contain test credentials)
+docs/build/e2e/*.out
+docs/build/e2e/*.out.json
+docs/build/e2e/blocks.json
+
+# Demo video (large media)
+docs/video/FlexPass_Demo.mp4
+docs/video/build/out/
+
+# Added for the English repo: extra exclusions
+*.mp4
+docs/build/e2e/run-extra.mobile.json
+# Translation working notes (internal)
+docs/build/rename-map.json
+docs/build/rename-report.md
+docs/build/translate-*.md
+docs/build/integration-fixes.md
