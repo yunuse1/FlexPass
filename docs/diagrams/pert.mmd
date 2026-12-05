@@ -1,0 +1,45 @@
+flowchart LR
+  S((Start))
+  A["A Project plan kickoff repo setup<br/>te=1d"]
+  B["B Requirements elicitation and scope<br/>te=2d"]
+  C["C Analysis models<br/>te=2d"]
+  D["D Architecture and database design<br/>te=2d"]
+  E["E UI/UX wireframes and navigation<br/>te=1.5d"]
+  F["F Backend core: schema RLS SQL functions<br/>te=3d"]
+  G["G Membership module<br/>te=2d"]
+  H["H Frontend member app<br/>te=3d"]
+  I["I Check-in and geolocation<br/>te=2d"]
+  J["J Edge Functions and pg_cron automation<br/>te=2d"]
+  K["K Staff/admin panel<br/>te=3d"]
+  L["L Integration and bug fixing<br/>te=2d"]
+  M["M Testing<br/>te=3d"]
+  N["N Deployment<br/>te=1d"]
+  O["O Final report and diagrams<br/>te=3d"]
+  P["P Presentation preparation and rehearsal<br/>te=2d"]
+  Z((Finish))
+  S --> A
+  A --> B
+  B --> C
+  B --> D
+  B --> E
+  D --> F
+  D --> G
+  D --> H
+  E --> H
+  F --> I
+  H --> I
+  F --> J
+  G --> K
+  H --> K
+  I --> L
+  J --> L
+  K --> L
+  L --> M
+  M --> N
+  C --> O
+  L --> O
+  N --> P
+  O --> P
+  P --> Z
+  classDef crit fill:#fde2e2,stroke:#c0392b,stroke-width:2px;
+  class A,B,D,H,K,L,M,N,P crit;
