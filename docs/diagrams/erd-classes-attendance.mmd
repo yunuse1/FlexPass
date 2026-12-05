@@ -1,0 +1,143 @@
+erDiagram
+    profiles ||--o{ classes : "instructs"
+    profiles ||--o{ bookings : "books"
+    profiles ||--o{ attendance : "attends"
+    profiles ||--o{ attendance_attempts : "tries check-in"
+    profiles ||--o{ penalties : "receives"
+    profiles ||--o{ penalty_appeals : "appeals"
+    profiles ||--o{ cancellation_requests : "requests cancel"
+    profiles ||--o{ waitlist : "waits"
+    classes ||--o{ bookings : "has"
+    classes ||--o{ attendance : "records"
+    classes ||--o{ waitlist : "queues"
+    classes ||--o{ penalties : "context"
+    classes ||--o{ cancellation_requests : "context"
+    classes ||--o{ session_details : "per-date detail"
+    classes ||--o{ session_notes : "instructor note"
+    bookings ||--o{ booking_exceptions : "weekly exceptions"
+    bookings ||--o{ cancellation_requests : "cancel requests"
+    penalty_types ||--o{ penalties : "typed as"
+    penalties ||--o{ penalty_appeals : "appealed by"
+
+    profiles {
+        uuid id PK "= auth.users.id"
+        text username UK "username"
+        text full_name "full name"
+        text phone "phone"
+        text role "member, instructor, admin"
+        bool active "active"
+        bool must_change_password "must change password"
+        text about "about, max 150"
+        text photo_path "photo path"
+    }
+    classes {
+        uuid id PK "class or session"
+        text name "name, matches class_types.name"
+        uuid instructor_id FK "instructor"
+        smallint weekday "weekday 1-7"
+        time start_time "start"
+        time end_time "end"
+        int capacity "capacity 0-50"
+        date class_date "set for single sessions"
+        bool active
+        text details
+    }
+    class_types {
+        uuid id PK
+        text name UK
+        text emoji
+        text color
+        bool active
+        int sort
+    }
+    bookings {
+        uuid id PK "bookings"
+        uuid class_id FK
+        uuid member_id FK
+        text booking_type "weekly, single"
+        date session_date "single date"
+        date start_date "weekly start"
+        text status "pending, approved, rejected, cancelled"
+        uuid decided_by FK
+    }
+    booking_exceptions {
+        uuid booking_id PK, FK "skipped weekly dates"
+        date session_date PK
+    }
+    session_details {
+        uuid class_id PK, FK "per-date detail"
+        date session_date PK
+        text details
+    }
+    session_notes {
+        uuid class_id PK, FK "staff-only session note"
+        date session_date PK
+        text note
+    }
+    attendance {
+        uuid id PK "attendance"
+        uuid class_id FK
+        date session_date
+        uuid member_id FK
+        text source "manual, qr"
+        text status "on_time, last_minute, late, walk_in"
+        double latitude "lat"
+        double longitude "lng"
+        real distance_meters "distance m"
+    }
+    attendance_attempts {
+        bigint id PK "check-in attempt log"
+        uuid member_id FK
+        bool code_valid
+        text result
+        text reason
+        real distance_meters
+    }
+    qr_settings {
+        bool id PK "single row"
+        text code "6-char check-in code"
+        timestamptz changed_at
+    }
+    waitlist {
+        uuid id PK
+        uuid class_id FK
+        date session_date
+        uuid member_id FK
+        int position
+        text status "waiting, promoted, removed"
+    }
+    cancellation_requests {
+        uuid id PK "cancellation requests"
+        uuid booking_id FK
+        uuid member_id FK
+        uuid class_id FK
+        date session_date
+        text status "pending, approved, rejected, withdrawn"
+        bool deadline_passed "window passed"
+        smallint penalty_points
+    }
+    penalties {
+        uuid id PK "penalties"
+        uuid member_id FK
+        uuid class_id FK
+        date session_date
+        text penalty_type FK
+        smallint points
+        text status "active, excused"
+        uuid added_by FK
+    }
+    penalty_types {
+        text code PK "penalty types"
+        text name
+        smallint points "points"
+        text sanction "sanction"
+        bool automatic
+        bool active
+    }
+    penalty_appeals {
+        uuid id PK "penalty appeals"
+        uuid penalty_id FK
+        uuid member_id FK
+        text note
+        text status "pending, approved, rejected, withdrawn"
+    }

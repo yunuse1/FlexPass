@@ -1,0 +1,59 @@
+erDiagram
+    profiles ||--o| admin_notes : "has note"
+    profiles ||--o{ password_reset_requests : "requests reset"
+    profiles ||--o{ notifications : "is notified"
+
+    profiles {
+        uuid id PK "= auth.users.id"
+        text username UK "username"
+        text full_name "full name"
+        text phone "phone"
+        text role "member, instructor, admin"
+        bool active "active"
+        bool must_change_password "must change password"
+        text about "about, max 150"
+        text photo_path "photo path"
+    }
+    admin_notes {
+        uuid user_id PK, FK "admin-only note"
+        text note
+    }
+    password_reset_requests {
+        uuid id PK
+        uuid user_id FK
+        text entered_username
+        text status "pending, completed, rejected"
+    }
+    login_attempts {
+        bigint id PK "login attempts"
+        text username
+        text ip
+        text result "success, failed, unlocked"
+        timestamptz attempted_at
+    }
+    notifications {
+        uuid id PK "notifications"
+        uuid recipient_id FK "recipient"
+        text type
+        text title
+        text cleanText
+        text link
+        uuid booking_id FK
+        bool is_read "read"
+    }
+    settings {
+        bool id PK "single row settings"
+        text facility_name
+        text facility_type "studio, campus_club"
+        smallint cancel_days_before "cancel window days"
+        time cancel_cutoff_time "cancel window time"
+        smallint checkin_opens_min_before "check-in opens before"
+        smallint on_time_min_before "early arrival"
+        smallint checkin_closes_min_after "check-in closes after"
+        bool location_check "location check on"
+        double facility_latitude "facility lat"
+        double facility_longitude "facility lng"
+        int location_radius_m "radius m"
+        int location_accuracy_m "max accuracy m"
+        timestamptz penalties_start_at "penalties start"
+    }
