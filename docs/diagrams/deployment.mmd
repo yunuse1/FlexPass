@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph DEV["User device"]
+        BR["Browser or installed PWA<br/>HTML, CSS, JS modules, QR scanner by camera app"]
+        GPS["GPS / Geolocation API"]
+    end
+    subgraph HOST["Static hosting (GitHub Pages, Netlify or any static host)"]
+        FILES["public/ files<br/>html, css, js, vendor, manifest"]
+    end
+    subgraph CLOUD["Supabase Cloud (EU region)"]
+        GW["API gateway"]
+        AUTHN["Auth"]
+        PGN["PostgREST"]
+        EF["Edge Functions (Deno)"]
+        RTN["Realtime"]
+        STN["Storage"]
+        DBN[("PostgreSQL 17 + pg_cron")]
+    end
+    GPS --> BR
+    BR -->|"HTTPS GET static files"| FILES
+    BR -->|"HTTPS REST / RPC"| GW
+    BR -->|"HTTPS functions"| GW
+    BR -->|"WSS realtime"| GW
+    GW --> AUTHN
+    GW --> PGN
+    GW --> EF
+    GW --> RTN
+    GW --> STN
+    PGN --> DBN
+    EF --> DBN
+    EF --> AUTHN
+    RTN --> DBN
+    STN --> DBN

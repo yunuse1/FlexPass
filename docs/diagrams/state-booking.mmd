@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> pending : request_booking or waitlist promotion
+    [*] --> approved : staff adds member (add_member_to_class)
+    pending --> approved : decide_booking approve
+    pending --> rejected : decide_booking reject
+    pending --> cancelled : cancel_booking
+    approved --> cancelled : staff cancel or weekly cancel
+    approved --> CancelRequested : submit_cancellation_request
+    CancelRequested --> approved : withdrawn or rejected
+    CancelRequested --> cancelled : decide_cancellation_request approve
+    rejected --> [*]
+    cancelled --> [*]
+    note right of CancelRequested
+        Sub-flow of cancellation_requests:
+        pending, approved, rejected, withdrawn
+    end note

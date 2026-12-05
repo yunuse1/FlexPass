@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph L1["Presentation layer"]
+        PWA["Static PWA: HTML, CSS, vanilla JS ES modules"]
+    end
+    subgraph L2["API layer"]
+        PR["PostgREST: table reads (RLS) and /rpc calls"]
+        EFN["Edge Functions: login, admin-members, change-password, password-reset-request"]
+        RTL["Realtime channel (WSS)"]
+    end
+    subgraph L3["Business logic layer"]
+        FN["SECURITY DEFINER SQL functions<br/>booking, membership, check-in, penalties"]
+        TRG["Triggers<br/>notifications, validation, updated_at"]
+        JOB["pg_cron jobs<br/>no-show every 10 min, memberships daily"]
+    end
+    subgraph L4["Data layer"]
+        PGD[("PostgreSQL 17 tables with RLS and column grants")]
+        STG[("Storage: private bucket profile-photos")]
+        AUTHD[("auth.users")]
+    end
+    PWA --> PR
+    PWA --> EFN
+    PWA --> RTL
+    PR --> FN
+    PR --> PGD
+    EFN --> AUTHD
+    EFN --> PGD
+    FN --> PGD
+    FN --> TRG
+    TRG --> PGD
+    JOB --> FN
+    PGD --> RTL
+    PWA --> STG

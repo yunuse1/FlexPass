@@ -1,0 +1,199 @@
+classDiagram
+    direction TB
+    class Profile {
+        +uuid id
+        +string username
+        +string fullName
+        +string phone
+        +bool active
+        +bool mustChangePassword
+        +isAdmin() bool
+        +isStaff() bool
+    }
+    class Role {
+        <<enumeration>>
+        member
+        instructor
+        admin
+    }
+    class ClassType {
+        +uuid id
+        +string name
+        +string emoji
+        +string color
+        +bool active
+    }
+    class ClassSession {
+        +uuid id
+        +string name
+        +int weekday
+        +time startTime
+        +time endTime
+        +int capacity
+        +date singleDate
+        +bool active
+        +nextOccurrence() date
+        +hasRoom(type, date) bool
+    }
+    class Booking {
+        +uuid id
+        +string kind
+        +date date
+        +string status
+        +request() jsonb
+        +decide(approve) void
+        +cancel() bool
+    }
+    class Waitlist {
+        +uuid id
+        +date date
+        +int position
+        +string status
+        +join() jsonb
+        +leave() bool
+        +promote() void
+    }
+    class Attendance {
+        +uuid id
+        +date date
+        +string source
+        +string status
+        +double lat
+        +double lng
+        +float distanceM
+        +checkIn(code, lat, lng) jsonb
+    }
+    class MembershipPlan {
+        <<abstract>>
+        +uuid id
+        +string name
+        +int durationDays
+        +numeric price
+        +int maxFreezeDays
+        +bool active
+        +creditsOnAssign() int
+        +canBook(m, reserved) bool
+        +consumesCredit() bool
+    }
+    class UnlimitedPlan {
+        +creditsOnAssign() int
+        +canBook() bool
+        +consumesCredit() bool
+    }
+    class PackPlan {
+        +int credits
+        +creditsOnAssign() int
+        +canBook() bool
+        +consumesCredit() bool
+    }
+    class DropInPlan {
+        +int credits
+        +creditsOnAssign() int
+        +canBook() bool
+        +consumesCredit() bool
+    }
+    class Membership {
+        +uuid id
+        +date startDate
+        +date endDate
+        +int creditsLeft
+        +string status
+        +date frozenFrom
+        +date frozenUntil
+        +assign() uuid
+        +freeze(from, until) void
+        +unfreeze() void
+        +cancel() void
+        +useCredit() void
+        +reserved() int
+    }
+    class Payment {
+        +uuid id
+        +numeric amount
+        +string method
+        +timestamp paidAt
+        +string note
+        +record() uuid
+    }
+    class PenaltyType {
+        +string code
+        +string name
+        +int points
+        +string sanction
+        +bool automatic
+        +bool active
+    }
+    class Penalty {
+        +uuid id
+        +date date
+        +int points
+        +string status
+        +add() int
+        +setStatus(active) void
+    }
+    class Appeal {
+        +uuid id
+        +string note
+        +string status
+        +submit() uuid
+        +withdraw() void
+        +decide(approve) void
+    }
+    class CancellationRequest {
+        +uuid id
+        +date date
+        +string note
+        +string status
+        +bool windowPassed
+        +submit() uuid
+        +withdraw() void
+        +decide(approve, penalty) void
+    }
+    class Notification {
+        +uuid id
+        +string type
+        +string title
+        +string body
+        +string link
+        +bool read
+        +timestamp createdAt
+    }
+    class Settings {
+        +string facilityName
+        +string facilityType
+        +int cancelDaysBefore
+        +time cancelTime
+        +int checkinOpenMin
+        +int earlyMin
+        +int lateAfterMin
+        +bool locationCheck
+        +double facilityLat
+        +double facilityLng
+        +int radiusM
+    }
+
+    Profile --> Role : has
+    Profile "1" --> "0..*" Booking : requests
+    Profile "1" --> "0..*" Membership : owns
+    Profile "1" --> "0..*" Attendance : checks in
+    Profile "1" --> "0..*" Penalty : receives
+    Profile "1" --> "0..*" Notification : receives
+    Profile "1" --> "0..*" Waitlist : joins
+    Profile "1" --> "0..*" ClassSession : instructs
+    ClassType "1" .. "0..*" ClassSession : labels by name
+    ClassSession "1" --> "0..*" Booking : has
+    ClassSession "1" --> "0..*" Waitlist : queues
+    ClassSession "1" --> "0..*" Attendance : records
+    Booking "1" --> "0..*" CancellationRequest : may have
+    Waitlist ..> Booking : promotion creates
+    MembershipPlan <|-- UnlimitedPlan
+    MembershipPlan <|-- PackPlan
+    MembershipPlan <|-- DropInPlan
+    MembershipPlan "1" --> "0..*" Membership : instantiated as
+    Membership "1" --> "0..*" Payment : paid by
+    Membership ..> Booking : gates
+    Attendance ..> Membership : deducts credit
+    PenaltyType "1" --> "0..*" Penalty : typed as
+    Penalty "1" --> "0..1" Appeal : appealed once
+    Settings ..> Attendance : time and location rules
+    Settings ..> CancellationRequest : window rule

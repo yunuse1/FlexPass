@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor M as Member
+    participant P as PWA (classes.js)
+    participant R as PostgREST RPC
+    participant DB as PostgreSQL (request_booking)
+    participant W as waitlist_join
+    participant N as notifications + Realtime
+    actor S as Instructor/Admin
+
+    M->>P: Tap "Request" on a session
+    P->>R: POST /rpc/request_booking (p_class_id, p_booking_type, p_session_date) + JWT
+    R->>DB: run as SECURITY DEFINER
+    DB->>DB: lock class row, validate date (max 62 days)
+    DB->>DB: membership active, date in range, not frozen
+    DB->>DB: credits_left > reserved upcoming?
+    alt membership invalid or no credits
+        DB-->>P: error message (P0001)
+        P-->>M: show reason
+    else session has room
+        DB->>DB: INSERT bookings (pending)
+        DB->>N: trigger booking_notification notifies staff
+        N-->>S: realtime INSERT event
+        DB-->>P: {full:false, message}
+        P-->>M: "Booking request sent"
+    else session full
+        DB-->>P: {full:true, message}
+        P-->>M: offer waitlist
+        M->>P: Join waitlist
+        P->>R: POST /rpc/waitlist_join
+        R->>W: same membership checks, no room
+        W->>DB: INSERT waitlist (waiting, position n+1)
+        W-->>P: {position, status}
+    end
+    S->>R: POST /rpc/decide_booking (approve)
+    R->>DB: status approved, notify member
+    DB->>N: trigger booking_notification
+    N-->>M: realtime notification

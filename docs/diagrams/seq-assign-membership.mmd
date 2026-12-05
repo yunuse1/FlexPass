@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor A as Admin
+    participant P as Admin console (membership UI)
+    participant R as PostgREST RPC
+    participant DB as membership_assign (SQL)
+    participant PAY as payments table
+    participant N as notifications + Realtime
+    actor M as Member
+
+    A->>P: Choose member, plan, start date, amount, method
+    P->>R: POST /rpc/membership_assign + JWT
+    R->>DB: run as SECURITY DEFINER
+    DB->>DB: is_admin() check
+    DB->>DB: member active, plan active, amount and method valid
+    DB->>DB: lock member row
+    DB->>DB: cancel current active/frozen membership
+    DB->>DB: INSERT memberships (end = start + duration - 1, credits = plan credits)
+    opt amount greater than 0
+        DB->>PAY: INSERT payments (amount, method, recorded_by)
+    end
+    DB->>N: send_notification membership_assigned
+    N-->>M: realtime notification
+    DB-->>P: new membership id
+    P-->>A: confirmation
+    M->>R: POST /rpc/my_membership
+    R-->>M: plan, credits, end date, recent payments
