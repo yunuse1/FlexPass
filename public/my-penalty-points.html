@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My penalty points · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/my-penalty-points.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>🟥 My penalty points</h1>
+      </div>
+      <div id="page-message" hidden></div>
+
+      <div class="card penalty-large" id="penalty-card">
+        <small class="muted">Your total penalty points</small>
+        <b id="penalty-total">0</b>
+        <div id="penalty-description" class="muted"></div>
+      </div>
+
+      <details class="folder">
+        <summary>ℹ️ Penalty point rules</summary>
+        <div class="folder__inner" id="rules"></div>
+      </details>
+
+      <div class="card">
+        <h2>My penalties</h2>
+        <p class="muted">If you think a penalty is wrong, you can appeal within 14 days with a short note. An instructor or administrator will review it.</p>
+        <div id="penalty-list"></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

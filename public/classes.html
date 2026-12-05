@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Classes · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Preload the whole module graph and the Supabase library in parallel: on slow links this removes the import waterfall. -->
+  <link rel="modulepreload" href="/js/pages/classes.js">
+  <link rel="modulepreload" href="/js/auth.js">
+  <link rel="modulepreload" href="/js/supabase.js">
+  <link rel="modulepreload" href="/js/config.js">
+  <link rel="modulepreload" href="/js/class-helpers.js">
+  <link rel="modulepreload" href="/js/ui.js">
+  <link rel="modulepreload" href="/js/notifications.js">
+  <link rel="modulepreload" href="/js/avatar.js">
+  <link rel="modulepreload" href="/js/brand.js">
+  <link rel="modulepreload" href="/js/calendar.js">
+  <link rel="modulepreload" href="/js/note-dialog.js">
+  <link rel="preload" href="/vendor/supabase.js" as="script">
+  <script type="module" src="/js/pages/classes.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container container--wide">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>◆ Classes</h1>
+      <p class="muted" id="rule-text"></p>
+      <div id="page-message" hidden></div>
+      <div id="calendar"></div>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="session-dialog" aria-labelledby="sd-title">
+    <div class="dialog__title">
+      <div>
+        <small class="muted" id="sd-date"></small>
+        <h2 id="sd-title"></h2>
+      </div>
+      <button type="button" class="dialog__close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="dialog__body">
+      <div id="sd-message" hidden></div>
+      <div class="info-rows" id="sd-info"></div>
+      <div id="sd-note" class="note-row"></div>
+      <div class="button-group" id="sd-buttons" style="margin-bottom:16px"></div>
+      <h3 id="sd-person-title">Who is attending?</h3>
+      <div id="sd-people"></div>
+    </div>
+  </dialog>
+</body>
+</html>

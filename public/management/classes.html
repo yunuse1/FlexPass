@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Class management · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/class-management.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container container--wide">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>Class management</h1>
+        <button type="button" class="button" id="new-class">+ New class</button>
+      </div>
+      <div id="page-message" hidden></div>
+
+      <div class="tabs" role="tablist" aria-label="Class management view">
+        <button type="button" role="tab" id="tab-calendar" aria-controls="calendar-tab" aria-selected="true">Calendar</button>
+        <button type="button" role="tab" id="tab-list" aria-controls="list-tab" aria-selected="false">Class list</button>
+        <button type="button" role="tab" id="tab-completed" aria-controls="completed-tab" aria-selected="false">✅ Completed classes</button>
+      </div>
+
+      <!-- COMPLETED CLASSES: attendance and instructor notes -->
+      <section id="completed-tab" role="tabpanel" aria-labelledby="tab-completed" hidden>
+        <form class="card" id="comp-form" novalidate style="padding:14px">
+          <div class="two-column">
+            <div class="field" style="margin-bottom:8px"><label for="comp-start">Start</label><input id="comp-start" type="date"></div>
+            <div class="field" style="margin-bottom:8px"><label for="comp-end">End</label><input id="comp-end" type="date"></div>
+          </div>
+          <button type="submit" class="button button--small">Show</button>
+          <span class="hint" style="margin-left:8px">Maximum range: three months.</span>
+        </form>
+        <p class="muted" id="comp-counter"></p>
+        <ul class="list" id="comp-list"></ul>
+      </section>
+
+      <!-- CALENDAR: day and week views -->
+      <section id="calendar-tab" role="tabpanel" aria-labelledby="tab-calendar">
+        <div id="calendar"></div>
+      </section>
+
+      <!-- CLASS LIST: add, edit, remove -->
+      <section id="list-tab" role="tabpanel" aria-labelledby="tab-list" hidden>
+        <div class="tool-bar">
+          <label class="approval-box">
+            <input type="checkbox" id="show-inactive"> Show inactive classes
+          </label>
+        </div>
+        <ul class="list" id="class-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Class dialog with participants and editing -->
+  <dialog class="dialog" id="session-dialog" aria-labelledby="at-title">
+    <div class="dialog__title">
+      <div>
+        <small class="muted" id="at-date"></small>
+        <h2 id="at-title"></h2>
+      </div>
+      <button type="button" class="dialog__close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="dialog__body">
+      <div id="at-message" hidden></div>
+      <div class="info-rows" id="at-info"></div>
+      <div class="button-group" id="at-buttons" style="margin-bottom:16px"></div>
+      <div id="at-details-field" style="margin-bottom:16px">
+        <h3>📋 Class details</h3>
+        <p class="details-text" id="at-details-text"></p>
+        <details class="small-disclosure">
+          <summary>Change details for this date</summary>
+          <textarea id="at-details-input" maxlength="2000"></textarea>
+          <div class="hint">Leave this empty to use the class default.</div>
+          <button type="button" class="button button--small" data-action="details-save">Save details</button>
+        </details>
+      </div>
+      <div id="at-note-field" style="margin-bottom:16px">
+        <h3>🔒 Instructor note</h3>
+        <p class="hint" style="margin-top:-6px">Visible only to instructors and administrators. Add a plan or a review.</p>
+        <textarea id="at-note-input" maxlength="4000" placeholder="Write a note…"></textarea>
+        <div class="hint" id="at-note-info"></div>
+        <button type="button" class="button button--small" data-action="save-note">Save note</button>
+      </div>
+      <div id="at-pending" hidden>
+        <h3>🟡 Pending requests</h3>
+        <ul class="participant-list" id="at-pending-list" style="margin-bottom:16px"></ul>
+      </div>
+      <h3 id="at-person-title">Participants</h3>
+      <ul class="participant-list" id="at-people"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="class-dialog" aria-labelledby="class-dialog-title">
+    <div class="dialog__title">
+      <h2 id="class-dialog-title">New class</h2>
+      <button type="button" class="dialog__close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="dialog__body">
+      <div id="class-message" hidden></div>
+      <form id="class-form" novalidate>
+        <div class="field">
+          <label for="f-name">Class</label>
+          <select id="f-name" name="name" required></select>
+        </div>
+        <div class="field">
+          <label for="f-instructor">Instructor</label>
+          <select id="f-instructor" name="instructor_id" required></select>
+          <div class="hint">Only active instructors appear in this list.</div>
+        </div>
+        <div class="field">
+          <label for="f-repeat">Repeat</label>
+          <select id="f-repeat" name="repeat">
+            <option value="weekly">Repeats weekly</option>
+            <option value="single">One-time (specific date)</option>
+          </select>
+        </div>
+        <div class="field" id="day-field">
+          <label for="f-day">Day</label>
+          <select id="f-day" name="weekday"></select>
+        </div>
+        <div class="field" id="date-field" hidden>
+          <label for="f-date">Date</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="two-column">
+          <div class="field">
+            <label for="f-start">Start</label>
+            <input id="f-start" name="start_time" type="time" required step="300">
+          </div>
+          <div class="field">
+            <label for="f-end">End</label>
+            <input id="f-end" name="end_time" type="time" required step="300">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-capacity">Capacity</label>
+          <input id="f-capacity" name="capacity" type="number" min="0" max="50" step="1" inputmode="numeric" required>
+          <div class="hint">0–50 people. <b>0</b> = members cannot book themselves; an instructor or administrator can add them.</div>
+        </div>
+        <div class="field">
+          <label for="f-details">📋 Class details <span class="muted">(optional; visible to members)</span></label>
+          <textarea id="f-details" name="details" maxlength="2000" placeholder="e.g. Warm-up, main activity, cool-down"></textarea>
+          <div class="hint">For weekly classes this detail appears every week. You can edit a single date in the calendar.</div>
+        </div>
+        <div class="field" id="new-participant-field">
+          <label>Participants <span class="muted">(optional)</span></label>
+          <div id="new-participant-picker"></div>
+          <div class="hint" id="new-participant-hint"></div>
+        </div>
+        <button type="submit" class="button button--full" id="class-save">Save</button>
+      </form>
+
+      <div id="current-participant-field" hidden>
+        <hr class="dialog__divider">
+        <div class="page-title" style="margin-bottom:8px">
+          <h3 style="margin:0">Participants</h3>
+          <button type="button" class="button button--small" id="add-participant-button">+ Add participant</button>
+        </div>
+        <div id="participant-message" hidden></div>
+        <p class="hint" id="participant-hint"></p>
+        <ul class="participant-list" id="current-participants"></ul>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

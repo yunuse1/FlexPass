@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My classes · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/my-classes.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>My classes</h1>
+        <button type="button" class="button button--secondary button--small" id="date-pick-button" aria-expanded="false" aria-controls="date-panel">Choose date</button>
+      </div>
+      <div id="page-message" hidden></div>
+      <div id="pending-info" class="message message--info" hidden></div>
+
+      <form class="card" id="date-panel" hidden novalidate>
+        <div class="two-column">
+          <div class="field">
+            <label for="range-start">Start</label>
+            <input id="range-start" type="date" required>
+          </div>
+          <div class="field">
+            <label for="range-end">End</label>
+            <input id="range-end" type="date" required>
+          </div>
+        </div>
+        <div class="hint" style="margin-bottom:12px">Select a range of up to two months.</div>
+        <div class="button-group">
+          <button type="submit" class="button button--small">Show</button>
+          <button type="button" class="button button--secondary button--small" id="reset-default" hidden>Tomorrow and the next two weeks</button>
+        </div>
+      </form>
+
+      <div id="default-view">
+        <div id="today-section" hidden>
+          <h2 class="section-title">Today</h2>
+          <ul class="list" id="today-list"></ul>
+        </div>
+
+        <h2 class="section-title" id="tomorrow-title">Tomorrow</h2>
+        <ul class="list" id="tomorrow-list"></ul>
+
+        <details class="folder" id="next-folder">
+          <summary id="next-summary">Next two weeks</summary>
+          <div class="folder__inner">
+            <ul class="list" id="next-list"></ul>
+          </div>
+        </details>
+      </div>
+
+      <div id="range-view" hidden>
+        <h2 class="section-title" id="range-title"></h2>
+        <ul class="list" id="range-list"></ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

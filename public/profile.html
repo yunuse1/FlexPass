@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My profile · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/profile.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>👤 My profile</h1>
+      <div id="page-message" hidden></div>
+
+      <!-- Photo and about me -->
+      <section class="card">
+        <div class="profile-top">
+          <div id="large-avatar"></div>
+          <div>
+            <div class="profile-name" id="profile-name"></div>
+            <div class="muted" id="profile-sub"></div>
+            <div class="button-group" style="margin-top:10px">
+              <label class="button button--small" for="photo-select">📷 Upload photo</label>
+              <input type="file" id="photo-select" accept="image/*" class="hidden">
+              <button type="button" class="button button--secondary button--small" id="photo-remove" hidden>Remove</button>
+            </div>
+          </div>
+        </div>
+        <div id="photo-message" hidden></div>
+
+        <form id="about-form" novalidate style="margin-top:16px">
+          <div class="field">
+            <label for="about">✍️ About me</label>
+            <textarea id="about" name="about" maxlength="150" placeholder="Briefly introduce yourself (up to 150 characters)" style="min-height:72px"></textarea>
+            <div class="hint"><span id="about-counter">0</span>/150 · Visible to all members.</div>
+          </div>
+          <div id="about-message" hidden></div>
+          <button type="submit" class="button button--small" id="about-save">Save</button>
+        </form>
+      </section>
+
+      <!-- Change password -->
+      <section class="card">
+        <h2>🔑 Change password</h2>
+        <div id="password-message" hidden></div>
+        <form id="password-form" novalidate>
+          <div class="field">
+            <label for="current-password">Current password</label>
+            <div class="password-box">
+              <input id="current-password" name="current_password" type="password" autocomplete="current-password" required>
+              <button type="button" aria-pressed="false" aria-controls="current-password">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="new-password">New password</label>
+            <div class="password-box">
+              <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+              <button type="button" aria-pressed="false" aria-controls="new-password">Show</button>
+            </div>
+            <div class="hint" id="password-hint">At least eight characters.</div>
+          </div>
+          <div class="field">
+            <label for="new-password-repeat">Confirm new password</label>
+            <div class="password-box">
+              <input id="new-password-repeat" name="new_password_repeat" type="password" autocomplete="new-password" required>
+              <button type="button" aria-pressed="false" aria-controls="new-password-repeat">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="button button--small">Save password</button>
+        </form>
+      </section>
+
+      <!-- Privacy -->
+      <section class="card">
+        <h2>🔒 Privacy</h2>
+        <p class="muted" id="privacy-date">Privacy notice approval: —</p>
+        <label class="approval-box"><input type="checkbox" id="location-consent"> I consent to my location being checked only at check-in</label>
+        <div id="privacy-message" hidden></div>
+        <p style="margin-top:10px"><a href="/privacy.html">Read the privacy notice</a></p>
+      </section>
+
+      <!-- Members -->
+      <section class="card">
+        <h2 id="members-title">👥 Members</h2>
+        <label class="hidden" for="member-search">Search members</label>
+        <input type="search" id="member-search" placeholder="Search names…" autocomplete="off" style="margin-bottom:12px">
+        <ul class="member-directory" id="member-list"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

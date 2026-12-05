@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My Membership · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/my-membership.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>My Membership</h1>
+      <div id="page-message" hidden></div>
+
+      <div class="card empty-list" id="empty-state" hidden>
+        <p><b>No active membership</b> — contact the front desk.</p>
+      </div>
+
+      <section class="card" id="membership-card" hidden>
+        <div class="membership-summary">
+          <div class="membership-top">
+            <div>
+              <h2 id="plan-name"></h2>
+              <div class="muted" id="plan-type"></div>
+            </div>
+            <span id="status-badge"></span>
+          </div>
+          <div class="membership-grid">
+            <div><small>Start</small><b id="start_time"></b></div>
+            <div><small>End</small><b id="end_time"></b></div>
+            <div><small>Days left</small><b id="remaining-day"></b></div>
+            <div><small>Booked upcoming</small><b id="reserved"></b></div>
+          </div>
+          <div id="credit-section" hidden>
+            <div class="list-item__top">
+              <span id="credit-label"></span>
+              <b id="credit-count"></b>
+            </div>
+            <div class="progress" id="credit-bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0">
+              <span id="credit-fill" style="width:0"></span>
+            </div>
+            <p class="note-row" id="credit-note"></p>
+          </div>
+          <div class="message message--info" id="freeze-note" hidden></div>
+          <div class="message message--warning" id="ended-note" hidden>
+            This membership is no longer current. Contact the front desk to renew.
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="payment-card" hidden>
+        <h2>Recent payments</h2>
+        <div class="table-wrap" id="payments"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
