@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> active : membership_assign
+    active --> frozen : freeze starts (cron daily or freeze from today)
+    frozen --> active : unfreeze or frozen_until passed (cron)
+    active --> active : freeze scheduled for a future date
+    active --> expired : end_date passed (cron)
+    frozen --> expired : end_date passed (cron)
+    active --> expired : credits_left = 0 (check-in, no-show, late cancel)
+    active --> cancelled : membership_cancel
+    frozen --> cancelled : membership_cancel
+    active --> cancelled : new membership assigned
+    frozen --> cancelled : new membership assigned
+    expired --> [*]
+    cancelled --> [*]

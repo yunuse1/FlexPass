@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph PWA["PWA (static HTML + JS modules)"]
+        AUTH["Auth and session<br/>auth.js, login.js"]
+        CAL["Calendar and Booking<br/>calendar.js, classes.js"]
+        CHK["Check-in<br/>check-in.js"]
+        MEM["Membership UI<br/>my-membership, admin plans, admin dashboard"]
+        ADM["Admin console<br/>members, settings, approvals"]
+        NOT["Notifications<br/>notifications.js"]
+        LIB["Client wrapper<br/>supabase.js, class-helpers.js"]
+    end
+    subgraph SB["Supabase"]
+        SAUTH["Auth (GoTrue)"]
+        REST["PostgREST (tables and RPC)"]
+        EDGE["Edge Functions<br/>login, admin-members, change-password, password-reset-request"]
+        RT["Realtime"]
+        STO["Storage<br/>profile-photos"]
+        PG[("PostgreSQL 17 + RLS<br/>SECURITY DEFINER functions, triggers")]
+        CRON["pg_cron"]
+    end
+    AUTH --> LIB
+    CAL --> LIB
+    CHK --> LIB
+    MEM --> LIB
+    ADM --> LIB
+    NOT --> LIB
+    LIB -->|"HTTPS"| REST
+    LIB -->|"HTTPS invoke"| EDGE
+    LIB -->|"WSS"| RT
+    LIB -->|"HTTPS"| STO
+    LIB -->|"session"| SAUTH
+    EDGE -->|"service role"| SAUTH
+    EDGE --> PG
+    REST --> PG
+    STO --> PG
+    PG -->|"publication"| RT
+    CRON --> PG

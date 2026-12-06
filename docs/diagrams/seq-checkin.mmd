@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor M as Member
+    participant P as PWA (check-in.js)
+    participant G as Browser Geolocation
+    participant R as PostgREST RPC
+    participant DB as check_in (SQL)
+    participant N as notifications + Realtime
+
+    M->>P: Enter 6-digit code (from QR poster)
+    P->>G: getCurrentPosition()
+    G-->>P: lat, lng, accuracy
+    P->>R: POST /rpc/check_in (p_code, p_latitude, p_longitude, p_accuracy)
+    R->>DB: run as SECURITY DEFINER
+    DB->>DB: caller is member with active membership
+    DB->>DB: max 8 wrong codes per 10 min
+    DB->>DB: compare code with qr_settings
+    DB->>DB: haversine distance, radius and accuracy check
+    DB->>DB: find open session (window around start)
+    alt rejected (code, location, no session)
+        DB->>DB: log attendance_attempts
+        DB-->>P: {result: rejected, message}
+    else accepted
+        DB->>DB: INSERT attendance (status, lat, lng, distance)
+        opt last-minute or late
+            DB->>DB: INSERT penalties (points)
+            DB->>N: trigger penalty_notification
+            N-->>M: realtime notification
+        end
+        DB->>DB: membership_credit_use (pack or drop-in)
+        opt credits reach 0
+            DB->>DB: membership status expired
+            DB->>N: send_notification membership_expired
+            N-->>M: realtime notification
+        end
+        DB-->>P: {result: ok, status, points}
+        P-->>M: result message
+    end
