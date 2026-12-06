@@ -1,0 +1,57 @@
+[
+ {
+  "id": "s01_title",
+  "section": "Problem",
+  "text": "Meet FlexPass: memberships and class passes for small studios and campus clubs. Today most of them run on WhatsApp groups and Excel sheets. Credits get miscounted, no-shows leave empty places, and revenue quietly leaks away."
+ },
+ {
+  "id": "s02_arch",
+  "section": "Architecture",
+  "text": "FlexPass is a mobile-first web app in plain JavaScript. It runs on Supabase: Auth for sign-in, PostgreSQL with row level security, secure RPC functions for booking and credits, Realtime, Edge Functions, and pg-cron jobs for no-shows and expiries."
+ },
+ {
+  "id": "s03_member",
+  "section": "Demo",
+  "text": "Now the live app. A member signs in and opens the weekly calendar, where every class shows its capacity. She picks Friday's Reformer class and sends a booking request."
+ },
+ {
+  "id": "s04_membership",
+  "section": "Demo",
+  "text": "My Membership shows her plan, the validity dates, her remaining credits and every payment on record."
+ },
+ {
+  "id": "s05_approve",
+  "section": "Demo",
+  "text": "On the instructor side, the new request appears under Approvals. One click approves it."
+ },
+ {
+  "id": "s06_dashboard",
+  "section": "Demo",
+  "text": "The admin dashboard summarises the studio: active members, revenue this month, memberships about to expire, and the waitlist. Plans are configured on their own page: unlimited, class packs and drop-in."
+ },
+ {
+  "id": "s07_assign",
+  "section": "Demo",
+  "text": "To renew a member, the admin assigns a plan and records a simulated payment in a single step."
+ },
+ {
+  "id": "s08_checkin",
+  "section": "Demo",
+  "text": "For attendance, the studio displays a QR poster with a six-character code. Members check in with it from their own phone."
+ },
+ {
+  "id": "s09_mobile",
+  "section": "Demo",
+  "text": "Everything also works on a phone. This is the three hundred ninety pixel view."
+ },
+ {
+  "id": "s10_value",
+  "section": "Value",
+  "text": "FlexPass is a subscription: 2,500 Turkish lira a month per studio, 90,000 a year per campus. That is 7 to 44 percent below competitors' entry plans. We estimate about 157,600 lira of yearly benefit per studio. All figures are assumptions."
+ },
+ {
+  "id": "s11_close",
+  "section": "Close",
+  "text": "FlexPass. Group 21, SWE307, Istinye University."
+ }
+]
