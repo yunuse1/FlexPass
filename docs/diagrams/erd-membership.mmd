@@ -1,0 +1,70 @@
+erDiagram
+    profiles ||--o{ classes : "instructs"
+    profiles ||--o{ memberships : "owns"
+    profiles ||--o{ payments : "pays"
+    profiles ||--o{ waitlist : "waits"
+    classes ||--o{ waitlist : "queues"
+    membership_plans ||--o{ memberships : "instantiated as"
+    memberships ||--o{ payments : "paid by"
+
+    profiles {
+        uuid id PK "= auth.users.id"
+        text username UK "username"
+        text full_name "full name"
+        text phone "phone"
+        text role "member, instructor, admin"
+        bool active "active"
+        bool must_change_password "must change password"
+        text about "about, max 150"
+        text photo_path "photo path"
+    }
+    membership_plans {
+        uuid id PK
+        text name
+        text kind "unlimited, pack, drop_in"
+        int duration_days
+        int credits
+        numeric price
+        int max_freeze_days
+        bool active
+    }
+    memberships {
+        uuid id PK
+        uuid member_id FK
+        uuid plan_id FK
+        date start_date
+        date end_date
+        int credits_left
+        text status "active, frozen, expired, cancelled"
+        date frozen_from
+        date frozen_until
+    }
+    payments {
+        uuid id PK
+        uuid membership_id FK
+        uuid member_id FK
+        numeric amount
+        text method "cash, card, transfer"
+        timestamptz paid_at
+        uuid recorded_by FK
+    }
+    waitlist {
+        uuid id PK
+        uuid class_id FK
+        date session_date
+        uuid member_id FK
+        int position
+        text status "waiting, promoted, removed"
+    }
+    classes {
+        uuid id PK "class or session"
+        text name "name, matches class_types.name"
+        uuid instructor_id FK "instructor"
+        smallint weekday "weekday 1-7"
+        time start_time "start"
+        time end_time "end"
+        int capacity "capacity 0-50"
+        date class_date "set for single sessions"
+        bool active
+        text details
+    }
