@@ -1,0 +1,29 @@
+gantt
+  title FlexPass project schedule (16 Nov - 6 Dec 2026)
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  section Initiation
+  A Project plan and kickoff :crit, a, 2026-11-16, 1d
+  section Requirements and analysis
+  B Requirements and scope :crit, b, 2026-11-17, 2d
+  C Analysis models :c, 2026-11-19, 2d
+  section Design
+  D Architecture and DB design :crit, d, 2026-11-19, 2d
+  E UI UX wireframes :e, 2026-11-19, 2d
+  section Implementation
+  F Backend core schema RLS SQL :f, 2026-11-21, 3d
+  G Membership module :g, 2026-11-21, 2d
+  H Frontend member app :crit, h, 2026-11-21, 3d
+  I Check-in and geolocation :i, 2026-11-24, 2d
+  J Edge Functions and pg_cron :j, 2026-11-24, 2d
+  K Staff and admin panel :crit, k, 2026-11-24, 3d
+  L Integration and bug fixing :crit, l, 2026-11-27, 2d
+  section Testing and deployment
+  M Testing :crit, m, 2026-11-29, 3d
+  N Deployment :crit, n, 2026-12-02, 1d
+  section Documentation and presentation
+  O Final report and diagrams :o, 2026-11-29, 3d
+  P Presentation and rehearsal :crit, p, 2026-12-03, 2d
+  section Buffer
+  Contingency buffer :buf, 2026-12-05, 2d
+  Submission deadline :milestone, ms, 2026-12-06, 0d
