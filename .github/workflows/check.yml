@@ -23,6 +23,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          # On pull requests, check out the branch head instead of GitHub's
+          # generated merge ref (that ref could not be fetched on this repo).
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - uses: actions/setup-node@v5
         with:
@@ -51,6 +55,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          # On pull requests, check out the branch head instead of GitHub's
+          # generated merge ref (that ref could not be fetched on this repo).
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - uses: supabase/setup-cli@v1
         with:
