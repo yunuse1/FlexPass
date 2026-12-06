@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Check-in · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/admin-attendance.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>Manual check-in</h1>
+      <div id="page-message" hidden></div>
+
+      <div class="card">
+        <div class="field">
+          <label for="class-select">Class</label>
+          <select id="class-select"></select>
+        </div>
+        <div class="field">
+          <label for="date-pick">Date</label>
+          <select id="date-pick"></select>
+          <div class="hint">Last eight weeks and today.</div>
+        </div>
+      </div>
+
+      <div id="attendance-field" hidden>
+        <h2>Booked members</h2>
+        <ul class="list" id="booked-list"></ul>
+
+        <h2 style="margin-top:24px">Unbooked attendees</h2>
+        <ul class="list" id="extra-list"></ul>
+        <div class="card" style="margin-top:12px">
+          <div class="field">
+            <label for="extra-member">Add a member not listed</label>
+            <select id="extra-member"></select>
+          </div>
+          <button type="button" class="button button--secondary" id="extra-add">Mark as attended</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

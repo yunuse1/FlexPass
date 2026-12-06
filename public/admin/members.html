@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Members · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/admin-members.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>Members</h1>
+        <button type="button" class="button" id="new-member-button">+ New member</button>
+      </div>
+
+      <div id="page-message" hidden></div>
+
+      <div class="tool-bar">
+        <label class="hidden" for="search">Search members</label>
+        <input id="search" type="search" placeholder="Search name or username" autocomplete="off">
+        <label class="approval-box">
+          <input type="checkbox" id="show-inactive"> Show inactive members
+        </label>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter by role" id="role-filter">
+        <button type="button" data-role="all" aria-selected="true">All</button>
+        <button type="button" data-role="member" aria-selected="false">Member</button>
+        <button type="button" data-role="instructor" aria-selected="false">Instructor</button>
+        <button type="button" data-role="admin" aria-selected="false">Administrator</button>
+      </div>
+
+      <p class="muted" id="counter"></p>
+      <ul class="list" id="member-list"></ul>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="member-dialog" aria-labelledby="member-dialog-title">
+    <div class="dialog__title">
+      <h2 id="member-dialog-title">New member</h2>
+      <button type="button" class="dialog__close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="dialog__body">
+      <div id="member-message" hidden></div>
+      <form id="member-form" novalidate>
+        <div class="field">
+          <label for="f-username">Username</label>
+          <input id="f-username" name="username" type="text" autocomplete="off"
+                 autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="30">
+          <div class="hint">3–30 characters: lowercase letters, digits, dots, and underscores.</div>
+        </div>
+        <div class="field">
+          <label for="f-full-name">Full name</label>
+          <input id="f-full-name" name="full_name" type="text" autocomplete="off" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="muted">(optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="off" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="f-emergency-name">Emergency contact <span class="muted">(optional)</span></label>
+          <input id="f-emergency-name" name="emergency_contact_name" type="text" autocomplete="off" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="f-emergency-phone">Emergency contact phone <span class="muted">(optional)</span></label>
+          <input id="f-emergency-phone" name="emergency_contact_phone" type="tel" autocomplete="off" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="f-role">Role</label>
+          <select id="f-role" name="role">
+            <option value="member">Member</option>
+            <option value="instructor">Instructor</option>
+            <option value="admin">Administrator (admin)</option>
+          </select>
+        </div>
+        <div class="field" id="active-field">
+          <label class="approval-box"><input type="checkbox" name="active" id="f-active"> Account active</label>
+          <div class="hint">Inactive members cannot sign in; their records are retained.</div>
+        </div>
+        <div class="field" id="temporary-password-field">
+          <label for="f-temporary-password">Temporary password</label>
+          <div class="input-button">
+            <input id="f-temporary-password" name="temporary_password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="8">
+            <button type="button" class="button button--secondary button--small" id="password-generate">Generate new</button>
+          </div>
+          <div class="hint">The member will choose a password at first sign-in.</div>
+        </div>
+        <div class="field" id="note-field">
+          <label for="f-note">Administrator note <span class="muted">(visible only to administrators)</span></label>
+          <textarea id="f-note" name="note" maxlength="2000"></textarea>
+        </div>
+        <button type="submit" class="button button--full" id="save-button">Save</button>
+      </form>
+
+      <div id="edit-extras" hidden>
+        <hr class="dialog__divider">
+        <div class="button-group">
+          <button type="button" class="button button--secondary" id="dialog-temporary-password">Set temporary password</button>
+          <button type="button" class="button button--secondary" id="unlock">Unlock sign-in</button>
+          <button type="button" class="button button--danger" id="member-delete">🗑️ Delete permanently</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="membership-dialog" aria-labelledby="membership-title">
+    <div class="dialog__title">
+      <div>
+        <small class="muted" id="membership-member"></small>
+        <h2 id="membership-title">Membership</h2>
+      </div>
+      <button type="button" class="dialog__close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="dialog__body">
+      <div id="membership-message" hidden></div>
+      <div id="membership-current"></div>
+
+      <div id="membership-actions" hidden>
+        <div class="membership-section">
+          <h3>Record payment</h3>
+          <form id="payment-form" novalidate>
+            <div class="two-column">
+              <div class="field">
+                <label for="pay-amount">Amount (TRY)</label>
+                <input id="pay-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+              </div>
+              <div class="field">
+                <label for="pay-method">Method</label>
+                <select id="pay-method" name="method">
+                  <option value="cash">Cash</option>
+                  <option value="card">Card</option>
+                  <option value="transfer">Bank transfer</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pay-note">Note <span class="muted">(optional)</span></label>
+              <input id="pay-note" name="note" type="text" maxlength="500" autocomplete="off">
+            </div>
+            <button type="submit" class="button button--secondary button--small" id="payment-save">Record payment</button>
+          </form>
+        </div>
+
+        <div class="membership-section" id="freeze-section">
+          <h3>Freeze</h3>
+          <p class="muted" id="freeze-info"></p>
+          <form id="freeze-form" novalidate>
+            <div class="two-column">
+              <div class="field">
+                <label for="d-start">From</label>
+                <input id="d-start" name="from" type="date" required>
+              </div>
+              <div class="field">
+                <label for="d-end">Until</label>
+                <input id="d-end" name="until" type="date" required>
+              </div>
+            </div>
+            <button type="submit" class="button button--secondary button--small" id="freeze-button">Freeze membership</button>
+          </form>
+          <button type="button" class="button button--secondary button--small" id="unfreeze-button" hidden>Unfreeze</button>
+        </div>
+
+        <div class="membership-section">
+          <h3>Cancel membership</h3>
+          <button type="button" class="button button--danger button--small" id="membership-cancel">Cancel membership</button>
+        </div>
+      </div>
+
+      <div class="membership-section">
+        <h3>Assign plan</h3>
+        <p class="muted" id="assign-warning">Assigning a plan cancels the current membership, if any.</p>
+        <form id="assign-form" novalidate>
+          <div class="field">
+            <label for="asg-plan">Plan</label>
+            <select id="asg-plan" name="plan" required></select>
+          </div>
+          <div class="field">
+            <label for="asg-start">Start date</label>
+            <input id="asg-start" name="start" type="date" required>
+          </div>
+          <div class="two-column">
+            <div class="field">
+              <label for="asg-amount">Payment (TRY)</label>
+              <input id="asg-amount" name="amount" type="number" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="asg-method">Method</label>
+              <select id="asg-method" name="method">
+                <option value="cash">Cash</option>
+                <option value="card">Card</option>
+                <option value="transfer">Bank transfer</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint muted" style="margin-bottom:12px">Enter 0 to assign without recording a payment.</div>
+          <button type="submit" class="button button--full" id="assign-button">Assign plan</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="created-dialog" aria-labelledby="created-title">
+    <div class="dialog__title">
+      <h2 id="created-title">Member created</h2>
+      <button type="button" class="dialog__close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="dialog__body">
+      <p>Give these details to the member:</p>
+      <p class="muted" style="margin-bottom:4px">Username</p>
+      <div class="password-result" id="generated-username"></div>
+      <p class="muted" style="margin-bottom:4px">Temporary password</p>
+      <div class="password-result" id="generated-password"></div>
+      <p class="muted">The password will not be shown again after you close this window. The member will set a new one at first sign-in.</p>
+      <button type="button" class="button button--full button--secondary" data-close>OK</button>
+    </div>
+  </dialog>
+</body>
+</html>

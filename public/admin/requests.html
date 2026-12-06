@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Password requests · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/admin-requests.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>Password requests</h1>
+        <button type="button" class="button button--secondary button--small" id="refresh">Refresh</button>
+      </div>
+      <div id="page-message" hidden></div>
+
+      <h2>Pending</h2>
+      <ul class="list" id="pending-list"></ul>
+
+      <h2 style="margin-top:32px">Recently processed</h2>
+      <ul class="list" id="processed-list"></ul>
+    </div>
+  </main>
+</body>
+</html>

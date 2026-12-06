@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My check-ins · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/my-attendance.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>📋 My check-ins</h1>
+        <a class="button button--small" href="/check-in.html">📍 Check in</a>
+      </div>
+      <div id="page-message" hidden></div>
+
+      <div class="card penalty-large" id="penalty-card">
+        <small class="muted">Your total penalty points</small>
+        <b id="penalty-total">0</b>
+        <div id="penalty-description" class="muted"></div>
+      </div>
+
+      <div class="attendance-summary">
+        <div class="summary-box"><b id="n-on-time">0</b><small>✅ On time</small></div>
+        <div class="summary-box"><b id="n-late">0</b><small>⏱️ Late</small></div>
+        <div class="summary-box"><b id="n-no-show">0</b><small>❌ No-show</small></div>
+      </div>
+
+      <details class="folder">
+        <summary>ℹ️ How are points calculated?</summary>
+        <div class="folder__inner" id="rules"></div>
+      </details>
+
+      <div class="card">
+        <h2>My classes</h2>
+        <div id="attendance-list"></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

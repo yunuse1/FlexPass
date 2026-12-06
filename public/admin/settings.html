@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Settings · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/qrcode.js"></script>
+  <script type="module" src="/js/pages/admin-settings.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container container--narrow">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>⚙️ Settings</h1>
+      <div id="page-message" hidden></div>
+
+      <details class="folder" data-admin-only open>
+        <summary>◆ Facility and class types</summary>
+        <div class="folder__inner">
+          <form id="facility-form" novalidate>
+            <div class="field"><label for="facility-name">Facility name</label><input id="facility-name" type="text" maxlength="100" required></div>
+            <div class="field"><label for="facility-type">Facility type</label><select id="facility-type"><option value="studio">Studio</option><option value="campus_club">Campus club</option></select></div>
+            <button class="button" type="submit">Save facility</button>
+          </form>
+          <h3 style="margin-top:24px">Class types</h3>
+          <div id="class-types-list"></div>
+          <form id="class-type-form" class="penalty-type" novalidate>
+            <div class="field"><label for="class-type-name">Name</label><input id="class-type-name" type="text" maxlength="80" required></div>
+            <div class="two-column">
+              <div class="field"><label for="class-type-emoji">Symbol</label><input id="class-type-emoji" type="text" maxlength="16" value="◆" required></div>
+              <div class="field"><label for="class-type-color">Color</label><input id="class-type-color" type="color" value="#13254a"></div>
+            </div>
+            <button class="button" type="submit">Add class type</button>
+          </form>
+        </div>
+      </details>
+
+      <!-- Instructor + admin -->
+      <details class="folder" id="attendance-section">
+        <summary>🎯 Check-in rules</summary>
+        <div class="folder__inner">
+          <form id="attendance-form" novalidate>
+            <p class="muted"Times are relative to the <b>class start</b>.</p>
+            <div class="field">
+              <label for="f-opens-before">How many minutes before class does check-in open?</label>
+              <input id="f-opens-before" type="number" min="0" max="180" inputmode="numeric" required>
+            </div>
+            <div class="two-column">
+              <div class="field">
+                <label for="f-on-time-before">On time: how many minutes early must members arrive?</label>
+                <input id="f-on-time-before" type="number" min="0" max="60" inputmode="numeric" required>
+              </div>
+              <div class="field">
+                <label for="f-closes-after">Late: how many minutes after class starts does check-in close?</label>
+                <input id="f-closes-after" type="number" min="0" max="120" inputmode="numeric" required>
+              </div>
+            </div>
+            <p class="muted">Set points and consequences in the Penalty types section below.</p>
+            <p class="hint" id="example-attendance"></p>
+            <button type="submit" class="button button--full" id="attendance-save">Save</button>
+          </form>
+        </div>
+      </details>
+
+      <!-- Instructor + admin -->
+      <details class="folder" id="penalty-section">
+        <summary>🟥 Penalty types and points</summary>
+        <div class="folder__inner">
+          <p class="muted">Changes to points or consequences apply only to future penalties.</p>
+          <h3>Automatic penalties</h3>
+          <div id="penalty-automatic"></div>
+          <h3>Manual penalties</h3>
+          <p class="muted">These appear under Penalty points → Add points.</p>
+          <div id="penalty-manual"></div>
+          <h3>New penalty type</h3>
+          <form id="penalty-new-form" class="penalty-type" novalidate>
+            <div class="field">
+              <label for="new-name">Name</label>
+              <input id="new-name" name="name" maxlength="80" required placeholder="e.g. Phone use">
+            </div>
+            <div class="two-column">
+              <div class="field">
+                <label for="new-points">Points</label>
+                <input id="new-points" name="points" type="number" min="1" max="100" inputmode="numeric" required>
+              </div>
+              <div class="field">
+                <label for="new-sanction">Consequence (optional)</label>
+                <input id="new-sanction" name="sanction" maxlength="200">
+              </div>
+            </div>
+            <button type="submit" class="button button--small" id="new-add">➕ Add</button>
+          </form>
+        </div>
+      </details>
+
+      <!-- Administrators only -->
+      <details class="folder" id="location-section" data-admin-only>
+        <summary>📍 Location check</summary>
+        <div class="folder__inner">
+          <form id="location-form" novalidate>
+            <p class="muted">When enabled, check-in works only near the facility. When disabled, location is still recorded but does not block check-in.</p>
+            <label class="approval-box"><input type="checkbox" id="f-location-enabled"> Location check enabled</label>
+            <div class="two-column" style="margin-top:12px">
+              <div class="field">
+                <label for="f-latitude">Facility latitude</label>
+                <input id="f-latitude" type="text" inputmode="decimal" placeholder="41.0123456" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="f-longitude">Facility longitude</label>
+                <input id="f-longitude" type="text" inputmode="decimal" placeholder="29.0123456" autocomplete="off">
+              </div>
+            </div>
+            <button type="button" class="button button--secondary button--small" id="get-my-location" style="margin-bottom:16px">📌 Use my current location</button>
+            <div class="two-column">
+              <div class="field">
+                <label for="f-radius">Allowed distance (metres)</label>
+                <input id="f-radius" type="number" min="20" max="5000" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="f-accuracy">Maximum location inaccuracy (metres)</label>
+                <input id="f-accuracy" type="number" min="20" max="5000" inputmode="numeric">
+              </div>
+            </div>
+            <div class="hint">At the facility, open this page and use your current location to set the coordinates.</div>
+            <div id="location-message" hidden></div>
+            <button type="submit" class="button button--full" id="location-save" style="margin-top:12px">Save</button>
+          </form>
+        </div>
+      </details>
+
+      <details class="folder" id="cancel-section" data-admin-only>
+        <summary>🚫 Cancellation rule and WhatsApp</summary>
+        <div class="folder__inner">
+          <form id="settings-form" novalidate>
+            <p class="muted">What is the latest a member can cancel an approved booking?</p>
+            <div class="two-column">
+              <div class="field">
+                <label for="f-days-before">Days before class</label>
+                <input id="f-days-before" name="cancel_days_before" type="number" min="0" max="14" inputmode="numeric" required>
+              </div>
+              <div class="field">
+                <label for="f-time">Time</label>
+                <input id="f-time" name="cancel_cutoff_time" type="time" step="300" required>
+              </div>
+            </div>
+            <p class="hint" id="example"></p>
+
+            <div class="field" style="margin-top:20px">
+              <label for="f-whatsapp">💬 WhatsApp link</label>
+              <input id="f-whatsapp" name="whatsapp_link" type="url" inputmode="url" placeholder="https://chat.whatsapp.com/..." autocapitalize="none" spellcheck="false">
+              <div class="hint">Show this link after a cancellation. It must start with https://. Leave blank to hide the button.</div>
+            </div>
+            <button type="submit" class="button button--full" id="save">Save</button>
+          </form>
+        </div>
+      </details>
+
+      <details class="folder" id="qr-section" data-admin-only>
+        <summary>📷 Create QR</summary>
+        <div class="folder__inner">
+          <p class="muted">Print this poster at the facility. Members can scan its QR code or enter the code below.</p>
+
+          <!-- Printable section -->
+          <section class="poster" id="poster" aria-label="Check-in poster">
+            <div class="poster__title">◆ FlexPass</div>
+            <div class="poster__sub">CHECK-IN</div>
+            <div class="poster__qr" id="qr" role="img" aria-label="Check-in QR code"></div>
+            <p class="poster__instructions">📱 Use your phone <b>camera</b> scan the QR code</p>
+            <p class="poster__instructions">or open the app → <b>Check in</b> → enter the code:</p>
+            <div class="poster__code" id="code"></div>
+            <p class="poster__address" id="address"></p>
+          </section>
+
+          <div class="button-group" style="justify-content:center">
+            <button type="button" class="button" id="print">🖨️ Print</button>
+            <button type="button" class="button button--secondary" id="copy">🔗 Copy link</button>
+            <button type="button" class="button button--danger" id="code-regenerate">🔄 Generate new code</button>
+          </div>
+          <p class="hint" style="text-align:center;margin-top:12px">
+            If the code is exposed, generate a new one. Old posters stop working immediately.
+          </p>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

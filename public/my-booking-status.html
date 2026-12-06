@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My bookings · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/my-booking-status.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>My bookings</h1>
+      <div id="rejected-box" class="message message--error" role="alert" hidden></div>
+      <div id="page-message" hidden></div>
+
+      <div class="tabs" role="tablist" aria-label="Booking statuses">
+        <button type="button" role="tab" data-tab="pending" aria-selected="true">Pending</button>
+        <button type="button" role="tab" data-tab="approved" aria-selected="false">Approved</button>
+        <button type="button" role="tab" data-tab="history" aria-selected="false">Past</button>
+      </div>
+
+      <ul class="list" id="booking-list"></ul>
+      <a class="link-centered" href="/classes.html">Browse classes →</a>
+    </div>
+  </main>
+</body>
+</html>

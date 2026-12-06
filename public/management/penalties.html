@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Penalty points · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/penalties.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <div class="page-title">
+        <h1>🟥 Penalty points</h1>
+        <button type="button" class="button button--secondary button--small" id="refresh">Refresh</button>
+      </div>
+      <div id="page-message" hidden></div>
+
+      <div class="tabs" role="tablist" aria-label="Penalty points view">
+        <button type="button" role="tab" id="tab-summary" aria-controls="summary-tab" aria-selected="true">Summary</button>
+        <button type="button" role="tab" id="tab-add" aria-controls="add-tab" aria-selected="false">➕ Add points</button>
+      </div>
+
+      <!-- SUMMARY -->
+      <section id="summary-tab">
+        <p class="muted" id="rule-summary"></p>
+
+        <div class="tool-bar">
+          <label class="hidden" for="search-input">Search members</label>
+          <input id="search-input" type="search" placeholder="Search names…" autocomplete="off">
+          <label class="approval-box">
+            <input type="checkbox" id="only-penalized" checked> Only members with penalties
+          </label>
+        </div>
+
+        <p class="muted" id="counter"></p>
+        <ul class="list" id="member-list"></ul>
+      </section>
+
+      <!-- ADD POINTS -->
+      <section id="add-tab" hidden>
+        <form id="add-form" class="card" novalidate>
+          <p class="muted">No-show and cancellation penalties are recorded automatically. Add other penalties here; the member will be notified.</p>
+
+          <div class="field">
+            <label for="add-type">Penalty type</label>
+            <select id="add-type" required></select>
+            <div class="hint" id="add-type-info"></div>
+          </div>
+
+          <div class="field">
+            <span class="label-title" id="add-members-label">Member(s)</span>
+            <div id="add-members" aria-labelledby="add-members-label"></div>
+          </div>
+
+          <div class="field">
+            <label for="add-date">Event date</label>
+            <input id="add-date" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="add-note">Note (optional)</label>
+            <textarea id="add-note" maxlength="200" style="min-height:72px" placeholder="e.g. Equipment was damaged"></textarea>
+          </div>
+
+          <div id="add-message" hidden></div>
+          <button type="submit" class="button button--full" id="add-submit">Add penalty</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

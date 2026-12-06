@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Sign in · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/login.js"></script>
+</head>
+<body>
+  <header class="welcome">
+    <div class="logo" aria-hidden="true">◆</div>
+    <h1>FlexPass</h1>
+    <p>Membership & session pass</p>
+  </header>
+
+  <main class="container container--narrow">
+    <div class="card">
+      <div id="message" hidden></div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username"
+                 autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-box">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" aria-pressed="false" aria-controls="password">Show</button>
+          </div>
+        </div>
+        <button class="button button--full" type="submit">Sign in</button>
+      </form>
+      <a class="link-centered" href="/forgot-password.html">Forgot password</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13254a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FlexPass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Home · FlexPass</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/home.js"></script>
+</head>
+<body>
+  <header id="top-menu"></header>
+
+  <main class="container">
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
+    <div id="content" hidden>
+      <h1>Hello <span id="welcome-name"></span> 👋</h1>
+      <p class="muted" id="role-text">Welcome to FlexPass</p>
+
+      <div class="card" id="attendance-card" hidden>
+        <h2>📍 Check-in</h2>
+        <p class="muted">When you arrive, scan the facility QR code or enter its code.</p>
+        <p id="penalty-summary" class="muted" hidden></p>
+        <div class="button-group">
+          <a class="button" href="/check-in.html">📍 Check in</a>
+          <a class="button button--secondary" href="/my-attendance.html">📋 My check-ins</a>
+        </div>
+      </div>
+
+      <section id="ten-day-section" hidden>
+        <div class="page-title" style="margin-bottom:8px">
+          <h2 style="margin:0">🗓️ Next 10 days</h2>
+          <a href="/classes.html" class="touch">Calendar →</a>
+        </div>
+        <div class="ten-day" id="ten-day" aria-label="Classes in the next 10 days"></div>
+      </section>
+
+      <div class="card">
+        <h2 id="class-title">My next class</h2>
+        <div id="upcoming-class"><p class="muted">Loading…</p></div>
+        <div class="button-group" id="class-shortcuts"></div>
+      </div>
+
+      <div id="management-shortcuts" class="card" hidden>
+        <h2>Management</h2>
+        <div class="button-group" id="management-buttons"></div>
+      </div>
+
+      <div class="card">
+        <h2>Announcements</h2>
+        <p class="muted">Announcements will appear here soon.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
