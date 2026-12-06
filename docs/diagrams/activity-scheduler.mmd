@@ -1,0 +1,29 @@
+flowchart TD
+    subgraph J1["Job 1: every 10 minutes"]
+        A(("Tick")) --> B["Select ended sessions with<br/>confirmed bookings"]
+        B --> C{"Booking without<br/>attendance record?"}
+        C -- "No" --> Z1(("End job 1"))
+        C -- "Yes" --> D["Mark attendance = no-show"]
+        D --> E["Create penalty points<br/>(no-show type)"]
+        E --> F{"Plan is pack or drop-in?"}
+        F -- "Yes" --> G["Deduct 1 credit"]
+        F -- "No" --> H["Skip deduction"]
+        G --> I{"credits_left = 0?"}
+        I -- "Yes" --> J["Set membership expired"]
+        I -- "No" --> K["Notify member"]
+        J --> K
+        H --> K
+        K --> C
+    end
+    subgraph J2["Job 2: daily"]
+        P(("Tick")) --> Q{"Frozen membership<br/>whose freeze ended?"}
+        Q -- "Yes" --> R["Set state = active"]
+        Q -- "No" --> S1{"active and end_date<br/>passed?"}
+        R --> S1
+        S1 -- "Yes" --> T["Set state = expired<br/>notify member"]
+        S1 -- "No" --> U{"end_date within 7 days?"}
+        T --> V(("End job 2"))
+        U -- "Yes" --> W["Send expiry reminder"]
+        U -- "No" --> V
+        W --> V
+    end

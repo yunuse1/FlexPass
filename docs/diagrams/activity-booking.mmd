@@ -1,0 +1,27 @@
+flowchart TD
+    S(("Start")) --> A["Member selects class session<br/>and date (weekly or single)"]
+    A --> B["Submit booking request (RPC)"]
+    B --> C{"Active membership?"}
+    C -- "No" --> R1["Reject: no active membership"]
+    C -- "Yes" --> D{"Session date within<br/>membership period?"}
+    D -- "No" --> R2["Reject: outside period"]
+    D -- "Yes" --> E{"Plan unlimited?"}
+    E -- "Yes" --> G{"Session has free capacity?"}
+    E -- "No" --> F{"credits_left greater than<br/>reserved upcoming?"}
+    F -- "No" --> R3["Reject: no credits"]
+    F -- "Yes" --> G
+    G -- "Yes" --> H["Create booking<br/>status = pending"]
+    H --> I["Notify instructor"]
+    I --> J{"Instructor decision"}
+    J -- "Approve" --> K["Booking confirmed<br/>notify member"]
+    J -- "Reject" --> L["Booking rejected<br/>notify member"]
+    G -- "No" --> W{"Member accepts<br/>waitlist?"}
+    W -- "Yes" --> X["Insert into waitlist<br/>notify member"]
+    W -- "No" --> Y["Request discarded"]
+    R1 --> Z(("End"))
+    R2 --> Z
+    R3 --> Z
+    K --> Z
+    L --> Z
+    X --> Z
+    Y --> Z

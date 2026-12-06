@@ -1,0 +1,18 @@
+flowchart LR
+    M["Member"]
+    I["Instructor / Coach"]
+    A["Admin"]
+    AU["Supabase Auth"]
+    G["Device GPS / Camera"]
+    P(("0<br/>FlexPass<br/>System"))
+
+    M -- "login credentials, booking requests,<br/>cancellation requests, appeals, profile" --> P
+    P -- "calendar, membership info, booking status,<br/>penalties, notifications" --> M
+    I -- "class data, approvals, attendance notes,<br/>manual penalties, appeal decisions" --> P
+    P -- "booking requests, attendance lists,<br/>cancellation requests, notifications" --> I
+    A -- "member data, plans, payments,<br/>settings, freeze commands" --> P
+    P -- "dashboard figures, member lists,<br/>reports, QR poster" --> A
+    P -- "credential verification request,<br/>user create / update" --> AU
+    AU -- "session token, auth result" --> P
+    G -- "QR image, GPS coordinates" --> P
+    P -- "scan / location permission request" --> G

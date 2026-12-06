@@ -1,0 +1,67 @@
+flowchart LR
+    M["Member"]
+    I["Instructor / Coach"]
+    A["Admin"]
+    S["System Scheduler<br/>(pg_cron)"]
+    AU["Supabase Auth"]
+
+    subgraph SYS["FlexPass system boundary"]
+        direction TB
+        UC01(["UC-01 Login"])
+        UC02(["UC-02 Book a class"])
+        UC03(["UC-03 Join waitlist / promotion"])
+        UC04(["UC-04 QR check-in"])
+        UC05(["UC-05 Request cancellation"])
+        UC06(["UC-06 Assign membership<br/>and record payment"])
+        UC07(["UC-07 Freeze membership"])
+        UC08(["UC-08 Approve / reject booking"])
+        UC09(["UC-09 Appeal penalty"])
+        UC10(["UC-10 View dashboard"])
+        UC11(["UC-11 Browse class calendar"])
+        UC12(["UC-12 View my membership"])
+        UC13(["UC-13 Manage classes"])
+        UC14(["UC-14 Manage members"])
+        UC15(["UC-15 Configure plans<br/>and settings"])
+        UC16(["UC-16 Issue penalty /<br/>decide appeal"])
+        UC17(["UC-17 Run no-show and<br/>expiry jobs"])
+        UC18(["UC-18 Receive notifications"])
+        UC19(["UC-19 Change password"])
+    end
+
+    M --- UC01
+    M --- UC02
+    M --- UC04
+    M --- UC05
+    M --- UC09
+    M --- UC11
+    M --- UC12
+    M --- UC18
+    I --- UC01
+    I --- UC08
+    I --- UC13
+    I --- UC16
+    I --- UC18
+    A --- UC01
+    A --- UC06
+    A --- UC07
+    A --- UC10
+    A --- UC14
+    A --- UC15
+    A --- UC16
+    S --- UC17
+    UC01 --- AU
+    UC19 --- AU
+
+    UC02 -. "&lt;&lt;include&gt;&gt;" .-> UC11
+    UC02 -. "&lt;&lt;include&gt;&gt;" .-> UC12
+    UC03 -. "&lt;&lt;extend&gt;&gt; (class full)" .-> UC02
+    UC04 -. "&lt;&lt;include&gt;&gt;" .-> UC01
+    UC05 -. "&lt;&lt;extend&gt;&gt; (booking exists)" .-> UC02
+    UC06 -. "&lt;&lt;include&gt;&gt;" .-> UC14
+    UC07 -. "&lt;&lt;extend&gt;&gt;" .-> UC06
+    UC08 -. "&lt;&lt;extend&gt;&gt; (request pending)" .-> UC02
+    UC09 -. "&lt;&lt;include&gt;&gt;" .-> UC12
+    UC16 -. "&lt;&lt;extend&gt;&gt; (appeal filed)" .-> UC09
+    UC01 -. "&lt;&lt;extend&gt;&gt; (temp password)" .-> UC19
+    UC17 -. "&lt;&lt;include&gt;&gt;" .-> UC18
+    UC08 -. "&lt;&lt;include&gt;&gt;" .-> UC18
