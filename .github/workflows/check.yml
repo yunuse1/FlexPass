@@ -1,0 +1,69 @@
+# Runs on every push to main and on every pull request.
+# 1) Syntax-checks the JavaScript files in public/.
+# 2) Applies every migration in supabase/migrations to an empty database
+#    on a temporary GitHub runner. The real Supabase project is never
+#    touched and no secrets are needed.
+
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check files as ES modules
+        run: |
+          # The site uses ES modules; tell Node to parse them that way
+          # (runner only, never committed).
+          echo '{"type":"module"}' > public/package.json
+          failed=0
+          count=0
+          while IFS= read -r -d '' file; do
+            count=$((count + 1))
+            if ! node --check "$file"; then
+              echo "::error file=$file::Syntax error"
+              failed=1
+            fi
+          done < <(find public -name '*.js' -not -path 'public/vendor/*' -print0)
+          echo "$count files checked."
+          exit $failed
+
+  database:
+    name: Apply migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local Supabase and apply migrations
+        # Unneeded services are excluded for speed. Database, auth and
+        # storage stay on because the migrations depend on them.
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,postgres-meta
+
+      - name: List applied migrations
+        run: supabase migration list --local
+
+      - name: Stop
+        if: always()
+        run: supabase stop --no-backup
