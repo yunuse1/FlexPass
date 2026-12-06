@@ -1,0 +1,32 @@
+flowchart TD
+    S(("Start")) --> A["Member scans QR poster<br/>or types 6-digit code"]
+    A --> B["Browser reads GPS position"]
+    B --> C["Send code + coordinates (RPC)"]
+    C --> D{"Code valid?"}
+    D -- "No" --> R1["Reject: invalid code"]
+    D -- "Yes" --> E{"Current time inside<br/>check-in window?"}
+    E -- "No" --> R2["Reject: outside time window"]
+    E -- "Yes" --> F{"Distance to facility<br/>within radius?"}
+    F -- "No" --> R3["Reject: too far away"]
+    F -- "Yes" --> G{"Member has booking<br/>for this session?"}
+    G -- "No" --> H["Status = walk_in (unbooked)"]
+    G -- "Yes" --> I{"Arrival time band"}
+    I -- "On time" --> J["Status = on_time"]
+    I -- "Last minute" --> K["Status = last_minute"]
+    I -- "Late" --> L["Status = late"]
+    H --> M["Write attendance record"]
+    J --> M
+    K --> M
+    L --> M
+    M --> N{"Plan is pack or drop-in?"}
+    N -- "Yes" --> O["Deduct 1 credit"]
+    N -- "No (unlimited)" --> P["No deduction"]
+    O --> Q{"credits_left = 0?"}
+    Q -- "Yes" --> T["Membership state = expired"]
+    Q -- "No" --> U["Show success message"]
+    T --> U
+    P --> U
+    R1 --> Z(("End"))
+    R2 --> Z
+    R3 --> Z
+    U --> Z

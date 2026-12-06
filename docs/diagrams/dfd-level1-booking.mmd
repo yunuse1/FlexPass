@@ -1,0 +1,50 @@
+flowchart LR
+    M["Member"]
+    I["Instructor / Coach"]
+
+    P31(("3.1<br/>Browse Calendar"))
+    P32(("3.2<br/>Validate and<br/>Create Booking"))
+    P33(("3.3<br/>Approve or<br/>Reject Booking"))
+    P34(("3.4<br/>Manage Waitlist<br/>and Promotion"))
+    P35(("3.5<br/>Process Cancellation<br/>Request"))
+    P36(("3.6<br/>Manage Classes"))
+    P6(("6.0<br/>Notifications"))
+
+    D2[("D2 Plans and Memberships")]
+    D4[("D4 Classes and Class types")]
+    D5[("D5 Bookings, Waitlist, Cancellations")]
+    D8[("D8 Settings")]
+
+    M -- "week / date selection" --> P31
+    D4 -- "class list" --> P31
+    D5 -- "seat counts" --> P31
+    P31 -- "weekly calendar" --> M
+
+    M -- "booking request" --> P32
+    D2 -- "membership, credits_left" --> P32
+    D4 -- "capacity, date" --> P32
+    D5 -- "reserved bookings" --> P32
+    P32 -- "pending booking" --> D5
+    P32 -- "validation result, waitlist offer" --> M
+    P32 -- "waitlist entry" --> P34
+
+    D5 -- "pending bookings" --> P33
+    I -- "approve / reject decision" --> P33
+    P33 -- "updated booking status" --> D5
+    P33 -- "decision event" --> P6
+
+    M -- "cancellation request" --> P35
+    D8 -- "cancellation window" --> P35
+    D5 -- "booking record" --> P35
+    I -- "cancellation decision" --> P35
+    P35 -- "cancelled booking, late-cancel flag" --> D5
+    P35 -- "freed seat" --> P34
+    P35 -- "request status" --> M
+
+    D5 -- "waitlist queue" --> P34
+    P34 -- "promoted booking" --> D5
+    P34 -- "promotion event" --> P6
+
+    I -- "class type, time, capacity" --> P36
+    P36 <-- "class records" --> D4
+    P36 -- "class change event" --> P6

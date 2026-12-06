@@ -1,0 +1,65 @@
+flowchart LR
+    M["Member"]
+    I["Instructor / Coach"]
+    A["Admin"]
+    AU["Supabase Auth"]
+    G["Device GPS / Camera"]
+
+    P1(("1.0<br/>Manage Users"))
+    P2(("2.0<br/>Manage Memberships<br/>and Payments"))
+    P3(("3.0<br/>Manage Classes<br/>and Bookings"))
+    P4(("4.0<br/>Check-in and<br/>Attendance"))
+    P5(("5.0<br/>Penalties<br/>and Appeals"))
+    P6(("6.0<br/>Notifications"))
+
+    D1[("D1 Profiles")]
+    D2[("D2 Plans and Memberships")]
+    D3[("D3 Payments")]
+    D4[("D4 Classes and Class types")]
+    D5[("D5 Bookings, Waitlist, Cancellations")]
+    D6[("D6 Attendance")]
+    D7[("D7 Penalties and Appeals")]
+    D8[("D8 Notifications and Settings")]
+
+    M -- "credentials, profile edits" --> P1
+    A -- "member data, roles, temp password" --> P1
+    P1 -- "auth request" --> AU
+    AU -- "session token" --> P1
+    P1 <-- "profile records" --> D1
+
+    A -- "plan data, assign / freeze commands, payment details" --> P2
+    P2 -- "membership summary" --> M
+    P2 <-- "plan and membership records" --> D2
+    P2 -- "payment record" --> D3
+    P2 -- "dashboard figures" --> A
+
+    I -- "class data, approvals" --> P3
+    M -- "booking and cancellation requests" --> P3
+    P3 -- "calendar, booking status" --> M
+    P3 -- "pending requests" --> I
+    P3 <-- "class records" --> D4
+    P3 <-- "booking records" --> D5
+    D2 -- "membership and credits" --> P3
+
+    G -- "QR image, GPS coordinates" --> P4
+    M -- "6-digit code" --> P4
+    P4 -- "check-in result" --> M
+    I -- "attendance notes" --> P4
+    P4 -- "attendance list" --> I
+    P4 <-- "attendance records" --> D6
+    D5 -- "booking lookup" --> P4
+    P4 -- "credit deduction" --> D2
+    D8 -- "time rules, radius, code" --> P4
+
+    I -- "manual penalty, appeal decision" --> P5
+    M -- "appeal" --> P5
+    P5 -- "penalty status" --> M
+    P5 <-- "penalty records" --> D7
+    D6 -- "no-show events" --> P5
+
+    P3 -- "booking events" --> P6
+    P5 -- "penalty events" --> P6
+    P2 -- "expiry events" --> P6
+    P6 -- "notification records" --> D8
+    P6 -- "in-app notifications" --> M
+    P6 -- "in-app notifications" --> I
