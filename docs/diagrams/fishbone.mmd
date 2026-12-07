@@ -1,0 +1,26 @@
+flowchart LR
+    P1["Paper / WhatsApp / Excel records"] --> People
+    P2["Owner overloaded with admin"] --> People
+    P3["Members unaware of own balance"] --> People
+    P4["Manual approval and reminders"] --> Process
+    P5["No waitlist or auto-promotion"] --> Process
+    P6["Credits counted by hand"] --> Process
+    T1["No single source of truth"] --> Technology
+    T2["No realtime notifications"] --> Technology
+    T3["No automated no-show handling"] --> Technology
+    L1["Unwritten cancellation rules"] --> Policy
+    L2["Inconsistent penalties"] --> Policy
+    L3["Personal data in chat groups"] --> Policy
+    M1["No attendance statistics"] --> Measurement
+    M2["Revenue and expiry not tracked"] --> Measurement
+    M3["No no-show rate"] --> Measurement
+    E1["Seasonal or exam-period demand peaks"] --> Environment
+    E2["Walk-in and drop-in traffic"] --> Environment
+    E3["Limited budget and staff"] --> Environment
+    People --> Root
+    Process --> Root
+    Technology --> Root
+    Policy --> Root
+    Measurement --> Root
+    Environment --> Root
+    Root["Membership and attendance are hard to manage in small studios / clubs"]
