@@ -192,7 +192,7 @@ def build_html(pages):
     team_rows = "".join("<tr><td>%s</td><td>%s</td></tr>" % (html.escape(n), i) for n, i in TEAM)
     cover = f"""
 <div class="cover">
-  <div class="top"><div class="uni">Istinye University</div>Faculty of Engineering and Natural Sciences<br>SWE307 Software Engineering</div>
+  <div class="top"><div class="uni">Istinye University</div>Faculty of Engineering and Natural Sciences<br>SWE307 Software Systems Analysis and Design</div>
   <div class="mid">
     <div class="term">Term Project Report</div>
     <h1>FlexPass: Membership &amp; Session-Pass Management for Studios and Campus Clubs</h1>
